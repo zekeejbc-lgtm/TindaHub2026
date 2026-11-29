@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#000000" />
+    <title>TindaHub</title>
+    <link rel="manifest" href="/manifest.json" />
+    <!-- Tailwind (development CDN; replace with build pipeline for production) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              glass: {
+                100: 'rgba(255, 255, 255, 0.1)',
+                200: 'rgba(255, 255, 255, 0.2)',
+                300: 'rgba(255, 255, 255, 0.3)',
+                900: 'rgba(0, 0, 0, 0.4)',
+              }
+            },
+            spacing: {
+              'safe': 'env(safe-area-inset-bottom)'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom Scrollbar - Theme-aware via CSS variables */
+      html, body { height: 100%; overflow: auto; }
+      
+      /* Theme color CSS variables (updated by React) */
+      :root {
+        --theme-scrollbar-color: #10b981; /* emerald default */
+        --theme-scrollbar-hover: #059669;
+      }
+      
+      /* WebKit-based browsers */
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.06);
+        border-radius: 9999px;
+      }
+      .dark ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--theme-scrollbar-color);
+        border-radius: 9999px;
+        border: 2px solid rgba(255,255,255,0.5);
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        border: 2px solid rgba(17,24,39,0.6);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--theme-scrollbar-hover);
+      }
+      
+      /* Firefox */
+      html { scrollbar-width: thin; scrollbar-color: var(--theme-scrollbar-color) rgba(0,0,0,0.06); }
+      .dark { scrollbar-color: var(--theme-scrollbar-color) rgba(255,255,255,0.08); }
+      
+      /* Theme-specific scrollbar colors */
+      [data-theme="emerald"] { --theme-scrollbar-color: #10b981; --theme-scrollbar-hover: #059669; }
+      [data-theme="blue"] { --theme-scrollbar-color: #3b82f6; --theme-scrollbar-hover: #2563eb; }
+      [data-theme="purple"] { --theme-scrollbar-color: #8b5cf6; --theme-scrollbar-hover: #7c3aed; }
+      [data-theme="rose"] { --theme-scrollbar-color: #f43f5e; --theme-scrollbar-hover: #e11d48; }
+
+      :root {
+        --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+        --glass-bg: rgba(255, 255, 255, 0.7);
+        --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+      
+      .dark {
+        --glass-border: 1px solid rgba(255, 255, 255, 0.05);
+        --glass-bg: rgba(17, 24, 39, 0.7);
+      }
+
+      body {
+        background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        -webkit-font-smoothing: antialiased;
+      }
+      
+      .dark body {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #f3f4f6;
+      }
+
+      .glass-panel {
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: var(--glass-border);
+      }
+
+      /* Hide scrollbar for Chrome, Safari and Opera */
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      /* Hide scrollbar for IE, Edge and Firefox */
+      .no-scrollbar {
+          -ms-overflow-style: none;  /* IE and Edge */
+          scrollbar-width: none;  /* Firefox */
+      }
+      video {
+        object-fit: cover;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      
+      /* Animation Utilities Polyfill */
+      .animate-in { animation-duration: 0.3s; animation-fill-mode: both; }
+      .fade-in { animation-name: fadeIn; }
+      .slide-in-right { animation-name: slideInRight; }
+      .slide-in-left { animation-name: slideInLeft; }
+      .slide-in-bottom { animation-name: slideInBottom; }
+      .zoom-in { animation-name: zoomIn; }
+      .zoom-in-95 { animation-name: zoomIn95; }
+
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes zoomIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+      @keyframes zoomIn95 { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+      @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+      @keyframes slideInLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+      @keyframes slideInBottom { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+      /* Dynamic pill animation */
+      @keyframes pillFloat {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-2px); }
+        100% { transform: translateY(0); }
+      }
+      .pill-animate {
+        animation: pillFloat 3s ease-in-out infinite;
+        transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease;
+        will-change: transform;
+      }
+      /* Slide in/out animations and responsive placement */
+      .pill-container {
+        position: fixed;
+        z-index: 150;
+        top: calc(env(safe-area-inset-top, 0px) + 12px);
+        right: calc(env(safe-area-inset-right, 0px) + 16px);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      @media (max-width: 640px) {
+        .pill-container {
+          top: auto;
+          right: calc(env(safe-area-inset-right, 0px) + 12px);
+          bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+        }
+      }
+      .pill-hidden {
+        transform: translateX(110%);
+      }
+      .pill-visible {
+        transform: translateX(0%);
+      }
+      .pill-transition {
+        transition: transform 300ms ease, opacity 300ms ease;
+      }
+      .pill-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 9999px;
+        box-shadow: 0 0 0 2px rgba(0,0,0,0.2);
+      }
+      /* Safe positioning to avoid overlaying UI (scrollbar/login) */
+      .pill-safe {
+        position: fixed;
+        top: calc(env(safe-area-inset-top, 0px) + 12px);
+        right: calc(env(safe-area-inset-right, 0px) + 16px);
+        pointer-events: none; /* don't block clicks on nearby UI */
+      }
+    </style>
+    <!-- Removed importmap to avoid conflicts with Vite module resolution -->
+    <!-- Leaflet CSS for Map Pinpoint & Live Tracking -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  </head>
+  <body>
+    <div id="root"><div id="boot-splash" style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:Inter,sans-serif;color:#555;flex-direction:column;gap:16px;">
+      <div style="width:48px;height:48px;border:4px solid #e5e7eb;border-top-color:#6366f1;border-radius:50%;animation:spin 1s linear infinite"></div>
+      <div style="font-weight:600;font-size:14px;">Loading app...</div>
+    </div></div>
+    <script>
+      // Global error overlay before React mounts
+      (function(){
+        const showError = (msg, err) => {
+          const el = document.getElementById('boot-splash');
+          if (!el) return;
+          el.innerHTML = '<div style="max-width:560px;padding:24px;border:1px solid #fca5a5;background:#fee2e2;border-radius:16px;font-family:Inter, sans-serif;color:#991b1b;">'+
+            '<h2 style="margin:0 0 12px;font-size:18px;">Startup Error</h2>'+
+            '<div style="white-space:pre-wrap;font-size:12px;line-height:1.4;">'+(msg||'Unknown error')+'</div>'+
+            (err?'<div style="margin-top:12px;font-size:11px;color:#b91c1c;overflow:auto;max-height:160px;background:#fff;padding:8px;border-radius:8px;">'+(err.stack||String(err))+'</div>':'')+
+            '<button style="margin-top:16px;background:#dc2626;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:12px;cursor:pointer;" onclick="location.reload()">Reload</button>'+
+            '</div>';
+        };
+        window.addEventListener('error', e => showError(e.message, e.error));
+        window.addEventListener('unhandledrejection', e => showError(e.reason? e.reason.message || String(e.reason): 'Unhandled promise rejection', e.reason));
+      })();
+    </script>
+    <script type="module" src="/src/index.tsx"></script>
+    <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "TindaHub - Sari-Sari Store Management",
+  "description": "Comprehensive store management platform for micro-SMEs in the Philippines, featuring POS, inventory tracking, credit management, analytics, and full-featured Water Refilling Station management with customizable pricing, containers, addons, scheduling, and Leaflet tracking.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
